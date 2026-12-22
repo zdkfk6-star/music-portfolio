@@ -258,7 +258,8 @@ html[data-filter="orig"] .group[data-group="ai"]{display:none}
 }
 .notes dt::before{content:""; flex:0 0 6px; height:6px; background:var(--sage); transform:translateY(-1px)}
 .notes dd{margin:0; font-size:.92rem; line-height:1.78; color:var(--body); word-break:keep-all}
-@media (max-width:420px){
+/* Phones: label on its own line, value below full width (no cramped two-column rows) */
+@media (max-width:640px){
   .notes > div{grid-template-columns:1fr; gap:1px 0}
   .notes dt{line-height:1.5; margin-bottom:2px}
 }
@@ -266,7 +267,7 @@ html[data-filter="orig"] .group[data-group="ai"]{display:none}
   margin:16px 0 0; padding:11px 14px; border-radius:11px; background:var(--paper);
   display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px;
 }
-.role .rl{flex:0 0 auto; font-size:.78rem; font-weight:600; letter-spacing:.02em; color:var(--sage-deep)}
+.role .rl{flex:0 0 auto; font-size:.78rem; font-weight:600; letter-spacing:.02em; color:var(--sage-deep); white-space:nowrap; word-break:keep-all}
 .role .rv{flex:1 1 220px; min-width:0; font-size:.84rem; line-height:1.6; color:var(--body); letter-spacing:.005em; word-break:keep-all}
 .note{
   display:inline-block; margin:12px 0 0; padding:4px 12px; border-radius:999px;
@@ -280,11 +281,19 @@ html[data-filter="orig"] .group[data-group="ai"]{display:none}
   background:var(--card); display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px;
 }
 .sec-foot .rl{
+  flex:0 0 auto; white-space:nowrap; word-break:keep-all;
   font-size:.8rem; font-weight:600; color:var(--sage-deep); letter-spacing:.02em;
   display:inline-flex; align-items:baseline; gap:7px;
 }
 .sec-foot .rl::before{content:""; flex:0 0 6px; height:6px; background:var(--sage); transform:translateY(-1px)}
-.sec-foot .rv{font-size:.92rem; font-weight:500; color:var(--ink); letter-spacing:.005em; word-break:keep-all}
+.sec-foot .rv{flex:1 1 220px; min-width:0; font-size:.92rem; font-weight:500; color:var(--ink); letter-spacing:.005em; line-height:1.65; word-break:keep-all; overflow-wrap:break-word}
+.sec-foot .rv .nw{white-space:nowrap}
+/* Phones: label intact on top, role list below on the full width */
+@media (max-width:640px){
+  .sec-foot{flex-direction:column; align-items:flex-start; gap:6px; padding:16px 20px 18px}
+  .sec-foot .rl{line-height:1.4}
+  .sec-foot .rv{flex:0 0 auto; width:100%}
+}
 
 /* ── closing page ───────────────────────────────────────── */
 .end{
@@ -389,7 +398,7 @@ html[data-filter="orig"] .group[data-group="ai"]{display:none}
     <div class="sec-head">
       <div class="sec-titles">
         <h2 class="sec-title" id="t-orig"><span class="num">2.</span> Original Music Production</h2>
-        <p class="sec-sub">AI 미사용 · 전 과정 직접 제작</p>
+        <p class="sec-sub">직접 작곡·편곡·믹스 제작 (03번 보컬 스템 일부 AI 활용)</p>
       </div>
       <p class="sec-extra">콘셉트 설정 → 전환 포인트 설계 → 멜로디 → 사운드 확장의 순서로 작업했습니다.</p>
     </div>
@@ -417,6 +426,7 @@ html[data-filter="orig"] .group[data-group="ai"]{display:none}
             <div><dt>감성/무드</dt><dd>밝고 귀여운 분위기를 유지하면서도 전투에 필요한 속도감과 에너지가 느껴지도록 구성.</dd></div>
             <div><dt>구조 의도</dt><dd>기억하기 쉬운 멜로디를 중심으로 록과 일렉트로닉 요소를 섞고, 후반부에 리듬 밀도와 레이어를 확장.</dd></div>
             <div><dt>핵심 디테일</dt><dd>기타, 드럼, 멜로디 악기의 역할이 분명히 들리도록 밝은 톤과 공격성을 함께 정리.</dd></div>
+            <div><dt>보컬 활용</dt><dd>완성된 원곡을 기반으로 AI로 메인 멜로디 보컬을 생성하고, 보컬 스템만 추출해 곡의 일부 구간에 레이어링해 활용.</dd></div>
           </dl>
         </div>
       </article>
@@ -550,7 +560,7 @@ html[data-filter="orig"] .group[data-group="ai"]{display:none}
 
     <div class="sec-foot">
       <span class="rl">공통 담당 역할</span>
-      <span class="rv">작곡 · 편곡 · MIDI Programming · 믹스 · 외부의뢰 X</span>
+      <span class="rv">작곡 · 편곡 · MIDI Programming · <span class="nw">믹스 · 외부의뢰 X</span></span>
     </div>
   </section>
 
