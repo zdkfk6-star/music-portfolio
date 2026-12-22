@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ko" data-wide data-filter="all">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="조아라 · MUSIC PORTFOLIO — Composition · Arrangement · AI-Assisted Production">
+<meta property="og:title" content="조아라 · MUSIC PORTFOLIO">
+<meta property="og:description" content="Composition · Arrangement · AI-Assisted Production">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#7E867B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Hahmlet:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>조아라 · MUSIC PORTFOLIO</title>
+<style>
+/* ────────────────────────────────────────────────────────────────────────
+   A look of its own — three things this page could be:
+   1. a mixing console — brushed aluminium, charcoal, green LED meters;
+   2. a sage cloth-bound portfolio binder (the SCON resume cover) — warm paper,
+      mounted film-still plates with caption slips, a sage band across the top;
+   3. a dark cinema programme — velvet, cream hairlines, a red curtain.
+   It is the second: this portfolio is the moving companion of 조아라님's SCON
+   resume, bound in the same sage cloth (#7E867B) and printed on the same warm
+   off-white paper (#F1F3ED). The cover band sets the masthead; each piece is a
+   mounted still in a thin frame with its caption slip underneath; section heads
+   are ruled like the resume's headings, with a sage square mark in front.
+   Ground: warm paper #F1F3ED. Everything sits in a 1120px column on it while the
+   sage band bleeds to both edges at the cover and the closing page.
+   ──────────────────────────────────────────────────────────────────────── */
+:root{
+  --band:#7E867B; --band-hi:#7E867B; --band-lo:#6B7366;
+  --band-ink:#FFFFFF; --band-sub:#F3F6EF;
+  --paper:#F1F3ED; --paper-2:#E8ECE3;
+  --card:#FBFAF8; --card-line:#DFE4DD; --card-line-2:#CFD6CC;
+  --ink:#222422; --body:#2F332E; --muted:#515A50; --quiet:#5D665C;
+  --sage:#7E867B; --sage-deep:#465045;
+  --rule:#C5CBC3; --hair:#DCE1D8;
+  --pill-bg:#FBFAF8; --pill-line:#AFB7AC; --pill-ink:#515A50;
+  --pill-on-bg:#566055; --pill-on-ink:#F7F8F4;
+  --bar-bg:rgba(241,243,237,.88);
+  --player-bg:#191C18;
+  --plate-bg:rgba(22,25,21,.66);
+  --shadow:0 1px 0 rgba(34,36,34,.03), 0 20px 38px -30px rgba(52,61,49,.5);
+  --shadow-hi:0 2px 0 rgba(34,36,34,.04), 0 28px 48px -28px rgba(52,61,49,.55);
+  --ring:rgba(126,134,123,.5);
+  --serif:'Hahmlet','Nanum Myeongjo',Georgia,serif;
+  --sans:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --display:'Bodoni Moda','Hahmlet',Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --band:#2B3029; --band-hi:#2E332C; --band-lo:#232821;
+    --band-ink:#F2F5EE; --band-sub:#C7CFC0;
+    --paper:#181B17; --paper-2:#20241D;
+    --card:#21261F; --card-line:#343B31; --card-line-2:#3F483B;
+    --ink:#EEF1E9; --body:#D3D9CD; --muted:#C2C9BB; --quiet:#A6AE9F;
+    --sage:#8F9987; --sage-deep:#C3CDBA;
+    --rule:#3B4337; --hair:#2D332A;
+    --pill-bg:#21261F; --pill-line:#4A5341; --pill-ink:#C9D0C2;
+    --pill-on-bg:#97A28F; --pill-on-ink:#171A15;
+    --bar-bg:rgba(24,27,23,.88);
+    --player-bg:#0F110E;
+    --plate-bg:rgba(12,14,11,.7);
+    --shadow:0 1px 0 rgba(0,0,0,.35), 0 20px 38px -28px rgba(0,0,0,.8);
+    --shadow-hi:0 2px 0 rgba(0,0,0,.4), 0 28px 48px -26px rgba(0,0,0,.85);
+    --ring:rgba(143,153,135,.6);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--paper)}
+body{
+  margin:0; background:var(--paper); color:var(--body);
+  font-family:var(--sans); font-size:16px; line-height:1.7;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  padding-bottom:env(safe-area-inset-bottom);
+  overflow-x:hidden;
+}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:6px}
+
+/* ── cover band ─────────────────────────────────────────── */
+.mast{
+  position:relative; overflow:hidden; color:var(--band-ink);
+  background:
+    linear-gradient(180deg, transparent 0 55%, rgba(0,0,0,.06) 100%),
+    linear-gradient(180deg, var(--band-hi) 0%, var(--band-lo) 100%);
+  padding:calc(env(safe-area-inset-top) + 44px) 22px 26px;
+}
+.mast::before{ /* cloth weave of the binder */
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.55;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.035) 0 1px, transparent 1px 4px);
+}
+.mast::after{ /* a quiet five-line stave, as on a score sheet */
+  content:""; position:absolute; right:-4%; bottom:-8px; width:44%; height:58%;
+  pointer-events:none; opacity:.65;
+  background:repeating-linear-gradient(to bottom, rgba(255,255,255,.14) 0 1px, transparent 1px 8px);
+  -webkit-mask-image:linear-gradient(to left, rgba(0,0,0,.95) 10%, transparent 92%);
+          mask-image:linear-gradient(to left, rgba(0,0,0,.95) 10%, transparent 92%);
+}
+.mast-in{position:relative; z-index:1; max-width:1120px; margin:0 auto}
+.mast h1{
+  margin:0; font-family:var(--display); font-weight:500;
+  font-size:clamp(2.45rem,8.4vw,4.4rem); line-height:1.02; letter-spacing:.015em;
+  text-transform:none; color:var(--band-ink);
+}
+.mast-sub{
+  margin:10px 0 0; font-size:clamp(.95rem,2.4vw,1.1rem); font-weight:400;
+  letter-spacing:.01em; color:var(--band-sub);
+}
+.mast-foot{
+  margin-top:22px; padding-top:14px; border-top:1px solid rgba(255,255,255,.4);
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px;
+  font-size:.82rem; font-weight:600; letter-spacing:.2em; color:var(--band-ink);
+}
+@media (prefers-color-scheme: dark){ .mast-foot{border-top-color:rgba(255,255,255,.22)} }
+
+/* ── filter bar ─────────────────────────────────────────── */
+.bar{
+  position:sticky; top:env(safe-area-inset-top); z-index:20;
+  background:var(--bar-bg);
+  -webkit-backdrop-filter:saturate(1.4) blur(12px); backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid var(--hair);
+}
+.bar-in{
+  max-width:1120px; margin:0 auto; padding:10px 22px;
+  display:flex; gap:8px; align-items:center;
+  overflow-x:auto; scrollbar-width:none;
+}
+.bar-in::-webkit-scrollbar{display:none}
+.pill{
+  flex:0 0 auto; min-height:44px; padding:0 18px; border-radius:999px;
+  border:1px solid var(--pill-line); background:var(--pill-bg); color:var(--pill-ink);
+  font-size:.88rem; font-weight:500; letter-spacing:.01em; cursor:pointer;
+  white-space:nowrap; transition:background .18s, color .18s, border-color .18s, transform .12s;
+  -webkit-tap-highlight-color:transparent;
+}
+.pill:hover{border-color:var(--sage)}
+.pill:active{transform:scale(.97)}
+.pill.is-on{background:var(--pill-on-bg); border-color:var(--pill-on-bg); color:var(--pill-on-ink)}
+.pill.is-on:hover{border-color:var(--pill-on-bg)}
+
+/* ── main column ────────────────────────────────────────── */
+.wrap{max-width:1120px; margin:0 auto; padding:0 22px}
+.group{padding:44px 0 10px}
+.group + .group{padding-top:54px}
+html[data-filter="ai"] .group[data-group="orig"],
+html[data-filter="orig"] .group[data-group="ai"]{display:none}
+
+.sec-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px 24px;
+  padding-bottom:14px; border-bottom:1px solid var(--rule); margin-bottom:28px}
+.sec-titles{min-width:0; flex:1 1 420px}
+.sec-title{
+  margin:0; display:flex; align-items:baseline; gap:.5em;
+  font-family:var(--sans); font-weight:700;
+  font-size:clamp(1.3rem,3.1vw,1.66rem); line-height:1.3; letter-spacing:-.005em;
+  color:var(--ink); word-break:keep-all;
+}
+.sec-title .num{font-family:var(--display); font-weight:500; color:var(--sage); letter-spacing:.02em}
+.sec-sub{margin:7px 0 0; font-size:.96rem; color:var(--sage-deep); font-weight:500; word-break:keep-all}
+.sec-extra{
+  flex:1 1 300px; margin:0; font-size:.9rem; line-height:1.65; color:var(--quiet);
+  display:flex; gap:10px; align-items:baseline; word-break:keep-all;
+}
+.sec-extra::before{content:""; flex:0 0 7px; height:7px; margin-top:.45em; background:var(--sage); transform:translateY(1px)}
+@media (min-width:900px){ .sec-extra{text-align:right; justify-content:flex-end; max-width:440px} }
+
+/* ── cards ──────────────────────────────────────────────── */
+.cards{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 470px), 1fr)); gap:28px 26px; align-items:start}
+.card{
+  min-width:0; background:var(--card); border:1px solid var(--card-line);
+  border-radius:18px; overflow:hidden; box-shadow:var(--shadow);
+  transition:box-shadow .2s, border-color .2s, transform .2s;
+}
+@media (hover:hover){ .card:hover{box-shadow:var(--shadow-hi); border-color:var(--card-line-2); transform:translateY(-2px)} }
+.card.is-playing{border-color:var(--sage); box-shadow:0 0 0 1px var(--sage), var(--shadow-hi)}
+
+.player{position:relative; aspect-ratio:16/9; background:var(--player-bg); overflow:hidden}
+.player video{width:100%; height:100%; object-fit:cover; background:var(--player-bg)}
+.plate{
+  position:absolute; left:12px; top:12px; z-index:3; pointer-events:none;
+  font-family:var(--display); font-size:.9rem; letter-spacing:.12em; line-height:1;
+  padding:7px 9px 6px; border-radius:8px; color:#F2F5EE; background:var(--plate-bg);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+}
+.play{
+  position:absolute; inset:0; margin:auto; z-index:4; width:68px; height:68px; padding:0;
+  display:grid; place-items:center; cursor:pointer; border-radius:50%;
+  color:#252a24; background:rgba(250,249,245,.94);
+  border:1px solid rgba(255,255,255,.7); box-shadow:0 10px 26px rgba(0,0,0,.4);
+  transition:transform .16s, opacity .2s, background .16s;
+  -webkit-tap-highlight-color:transparent;
+}
+.play:hover{background:#fff; transform:scale(1.05)}
+.play:active{transform:scale(.93)}
+.play svg{width:26px; height:26px; margin-left:4px; fill:currentColor}
+.card[data-ready="1"] .play, .card.is-loading .play{opacity:0; pointer-events:none}
+.card.is-playing .plate{opacity:0}
+.card.is-loading .plate{opacity:.35}
+.card.is-error .play{opacity:1; pointer-events:auto}
+
+.spinner{
+  position:absolute; inset:0; margin:auto; z-index:3; width:44px; height:44px; border-radius:50%;
+  border:3px solid rgba(255,255,255,.25); border-top-color:#F4F7F0; opacity:0; pointer-events:none;
+  animation:spin .8s linear infinite;
+}
+.card.is-loading .spinner{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err{
+  position:absolute; inset:auto 14px 14px 14px; z-index:5; margin:0; padding:10px 14px;
+  border-radius:10px; background:rgba(22,25,21,.86); color:#F4F7F0; font-size:.84rem; text-align:center;
+  opacity:0; pointer-events:none; transition:opacity .2s;
+}
+.card.is-error .err{opacity:1}
+.card.is-error .play{opacity:1; pointer-events:auto}
+
+.meta{padding:20px 22px 22px}
+.row1{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px}
+.tag{
+  display:inline-flex; align-items:center; min-height:28px; padding:0 12px;
+  border-radius:999px; border:1px solid var(--pill-line); background:var(--paper);
+  color:var(--pill-ink); font-size:.78rem; font-weight:500; letter-spacing:.02em;
+  word-break:keep-all;
+}
+.dur{margin-left:auto; font-family:var(--display); font-size:.95rem; letter-spacing:.04em; color:var(--quiet); font-variant-numeric:tabular-nums}
+.card h3{
+  margin:13px 0 8px; font-family:var(--serif); font-weight:700;
+  font-size:clamp(1.3rem,2.5vw,1.56rem); line-height:1.3; letter-spacing:-.01em; color:var(--ink);
+  word-break:keep-all;
+}
+.lead{margin:0 0 9px; font-size:.97rem; font-weight:600; line-height:1.62; color:var(--ink); word-break:keep-all}
+.prose{margin:0; font-size:.93rem; line-height:1.82; color:var(--body); word-break:keep-all}
+.notes{margin:16px 0 0; padding:14px 0 0; border-top:1px solid var(--hair); display:grid; gap:11px}
+.notes > div{display:grid; grid-template-columns:5.4em 1fr; gap:4px 14px; align-items:start}
+.notes dt{
+  font-size:.8rem; font-weight:600; line-height:1.9; color:var(--sage-deep); letter-spacing:.01em;
+  display:flex; align-items:baseline; gap:7px; white-space:nowrap;
+}
+.notes dt::before{content:""; flex:0 0 6px; height:6px; background:var(--sage); transform:translateY(-1px)}
+.notes dd{margin:0; font-size:.92rem; line-height:1.78; color:var(--body); word-break:keep-all}
+@media (max-width:420px){
+  .notes > div{grid-template-columns:1fr; gap:1px 0}
+  .notes dt{line-height:1.5; margin-bottom:2px}
+}
+.role{
+  margin:16px 0 0; padding:11px 14px; border-radius:11px; background:var(--paper);
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px;
+}
+.role .rl{flex:0 0 auto; font-size:.78rem; font-weight:600; letter-spacing:.02em; color:var(--sage-deep)}
+.role .rv{flex:1 1 220px; min-width:0; font-size:.84rem; line-height:1.6; color:var(--body); letter-spacing:.005em; word-break:keep-all}
+.note{
+  display:inline-block; margin:12px 0 0; padding:4px 12px; border-radius:999px;
+  border:1px dashed var(--pill-line); background:transparent; color:var(--quiet);
+  font-size:.78rem; font-weight:500; letter-spacing:.01em;
+}
+
+/* ── section footer (common roles) ──────────────────────── */
+.sec-foot{
+  margin:30px 0 0; padding:17px 20px; border:1px solid var(--card-line); border-radius:14px;
+  background:var(--card); display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px;
+}
+.sec-foot .rl{
+  font-size:.8rem; font-weight:600; color:var(--sage-deep); letter-spacing:.02em;
+  display:inline-flex; align-items:baseline; gap:7px;
+}
+.sec-foot .rl::before{content:""; flex:0 0 6px; height:6px; background:var(--sage); transform:translateY(-1px)}
+.sec-foot .rv{font-size:.92rem; font-weight:500; color:var(--ink); letter-spacing:.005em; word-break:keep-all}
+
+/* ── closing page ───────────────────────────────────────── */
+.end{
+  margin-top:64px; color:var(--band-ink);
+  background:linear-gradient(180deg, var(--band-hi) 0%, var(--band-lo) 100%);
+  padding:40px 22px calc(env(safe-area-inset-bottom) + 34px);
+}
+.end-in{max-width:1120px; margin:0 auto}
+.end-quote{
+  margin:0; max-width:760px; font-family:var(--serif); font-weight:600;
+  font-size:clamp(1.08rem,2.8vw,1.4rem); line-height:1.7; letter-spacing:-.005em;
+  color:var(--band-ink); word-break:keep-all;
+}
+.end-mark{
+  margin:22px 0 0; padding-top:14px; border-top:1px solid rgba(255,255,255,.35);
+  font-size:.78rem; font-weight:600; letter-spacing:.2em; color:var(--band-ink);
+}
+@media (prefers-color-scheme: dark){ .end-mark{border-top-color:rgba(255,255,255,.18)} }
+
+@media print{ .bar{display:none} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-in">
+    <h1>MUSIC PORTFOLIO</h1>
+    <p class="mast-sub">Composition · Arrangement · AI-Assisted Production</p>
+    <div class="mast-foot"><span>ARA JO · MUSIC COMPOSER</span></div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="포트폴리오 필터">
+  <div class="bar-in">
+    <button class="pill is-on" type="button" data-filter="all" aria-pressed="true">전체 (8)</button>
+    <button class="pill" type="button" data-filter="ai" aria-pressed="false">AI-Assisted (2)</button>
+    <button class="pill" type="button" data-filter="orig" aria-pressed="false">Original (6)</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="group" data-group="ai" id="ai" aria-labelledby="t-ai">
+    <div class="sec-head">
+      <div class="sec-titles">
+        <h2 class="sec-title" id="t-ai"><span class="num">1.</span> AI-Assisted Music Production</h2>
+        <p class="sec-sub">자작 멜로디를 기반으로 한 AI 음악 및 콘텐츠 제작</p>
+      </div>
+    </div>
+
+    <div class="cards">
+
+      <article class="card" data-vid="01">
+        <div class="player">
+          <video controls playsinline preload="none" poster="thumbs/01_ria.jpg" src="videos/01_ria.mp4" data-vid="01" aria-label="리아 – 春を着てゆく"></video>
+          <span class="plate">01</span>
+          <button class="play" type="button" aria-label="리아 – 春を着てゆく 재생">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.4C8.9 3.9 8 4.4 8 5.2z"/></svg>
+          </button>
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="err" role="status">영상을 불러오지 못했어요. 다시 눌러 주세요.</p>
+        </div>
+        <div class="meta">
+          <div class="row1">
+            <span class="tag">J-Pop · Virtual Artist Project</span>
+            <span class="dur">4:24</span>
+          </div>
+          <h3>리아 – 春を着てゆく</h3>
+          <p class="lead">서정적인 멜로디와 따뜻한 감성을 담은 버추얼 아티스트 보컬곡.</p>
+          <p class="prose">스콘 지원을 준비하며 처음 도전해 본 버추얼 아티스트 프로젝트입니다. 직접 창작한 멜로디와 화성을 바탕으로 가이드 음원을 제작해 Suno Pro에 오디오를 입력하고, 프롬프트로 J-Pop 스타일의 보컬곡으로 발전시켰습니다. 곡의 정서에 어울리는 캐릭터 디자인과 스토리보드, AI 이미지·영상 생성 및 편집까지 직접 진행했습니다.</p>
+          <p class="role"><span class="rl">담당 역할</span><span class="rv">Original Composition · Prompt Design · AI Music Production · Visual Direction · Video Editing</span></p>
+        </div>
+      </article>
+
+      <article class="card" data-vid="02">
+        <div class="player">
+          <video controls playsinline preload="none" poster="thumbs/02_stellar.jpg" src="videos/02_stellar.mp4" data-vid="02" aria-label="Stellar Blade – Rescore"></video>
+          <span class="plate">02</span>
+          <button class="play" type="button" aria-label="Stellar Blade – Rescore 재생">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.4C8.9 3.9 8 4.4 8 5.2z"/></svg>
+          </button>
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="err" role="status">영상을 불러오지 못했어요. 다시 눌러 주세요.</p>
+        </div>
+        <div class="meta">
+          <div class="row1">
+            <span class="tag">Game Music · AI-Assisted</span>
+            <span class="dur">1:36</span>
+          </div>
+          <h3>Stellar Blade – Rescore</h3>
+          <p class="lead">게임 영상의 분위기에 맞춰 제작한 AI 활용 영상음악.</p>
+          <p class="prose">직접 가창으로 창작한 멜로디를 Suno AI에 업로드하고, ChatGPT를 활용해 영상의 분위기에 어울리는 음악적 방향과 편곡 요소를 프롬프트로 구체화했습니다.</p>
+          <p class="role"><span class="rl">담당 역할</span><span class="rv">Original Melody · Prompt Design · AI Music Production</span></p>
+          <p class="note">비공식 리스코어 프로젝트</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="group" data-group="orig" id="orig" aria-labelledby="t-orig">
+    <div class="sec-head">
+      <div class="sec-titles">
+        <h2 class="sec-title" id="t-orig"><span class="num">2.</span> Original Music Production</h2>
+        <p class="sec-sub">AI 미사용 · 전 과정 직접 제작</p>
+      </div>
+      <p class="sec-extra">콘셉트 설정 → 전환 포인트 설계 → 멜로디 → 사운드 확장의 순서로 작업했습니다.</p>
+    </div>
+
+    <div class="cards">
+
+      <article class="card" data-vid="03">
+        <div class="player">
+          <video controls playsinline preload="none" poster="thumbs/03_bluearch.jpg" src="videos/03_bluearch.mp4" data-vid="03" aria-label="Kawaii Rock Action"></video>
+          <span class="plate">03</span>
+          <button class="play" type="button" aria-label="Kawaii Rock Action 재생">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.4C8.9 3.9 8 4.4 8 5.2z"/></svg>
+          </button>
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="err" role="status">영상을 불러오지 못했어요. 다시 눌러 주세요.</p>
+        </div>
+        <div class="meta">
+          <div class="row1">
+            <span class="tag">Rescore: Blue Archive</span>
+            <span class="dur">1:34</span>
+          </div>
+          <h3>Kawaii Rock Action</h3>
+          <p class="lead">귀여운 캐릭터성이 강한 서브컬처 게임의 전투 장면을 가정한 캐주얼 록.</p>
+          <dl class="notes">
+            <div><dt>감성/무드</dt><dd>밝고 귀여운 분위기를 유지하면서도 전투에 필요한 속도감과 에너지가 느껴지도록 구성.</dd></div>
+            <div><dt>구조 의도</dt><dd>기억하기 쉬운 멜로디를 중심으로 록과 일렉트로닉 요소를 섞고, 후반부에 리듬 밀도와 레이어를 확장.</dd></div>
+            <div><dt>핵심 디테일</dt><dd>기타, 드럼, 멜로디 악기의 역할이 분명히 들리도록 밝은 톤과 공격성을 함께 정리.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-vid="04">
+        <div class="player">
+          <video controls playsinline preload="none" poster="thumbs/04_persona.jpg" src="videos/04_persona.mp4" data-vid="04" aria-label="Stylish Spy Rock"></video>
+          <span class="plate">04</span>
+          <button class="play" type="button" aria-label="Stylish Spy Rock 재생">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.4C8.9 3.9 8 4.4 8 5.2z"/></svg>
+          </button>
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="err" role="status">영상을 불러오지 못했어요. 다시 눌러 주세요.</p>
+        </div>
+        <div class="meta">
+          <div class="row1">
+            <span class="tag">Rescore: Persona 5</span>
+            <span class="dur">1:40</span>
+          </div>
+          <h3>Stylish Spy Rock</h3>
+          <p class="lead">도시적이고 날렵한 스파이 액션 장면을 위한 스타일리시한 록.</p>
+          <dl class="notes">
+            <div><dt>감성/무드</dt><dd>캐릭터의 여유와 긴장감이 함께 느껴지도록 재즈적 화성감과 록 기반 에너지를 결합.</dd></div>
+            <div><dt>구조 의도</dt><dd>초반에 분위기를 빠르게 제시하고, 후반으로 갈수록 짧고 탄력 있는 리듬과 레이어로 추진력을 상승.</dd></div>
+            <div><dt>핵심 디테일</dt><dd>멜로디와 리듬의 캐릭터성을 살려 장면의 자신감과 속도감을 표현.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-vid="05">
+        <div class="player">
+          <video controls playsinline preload="none" poster="thumbs/05_warframe.jpg" src="videos/05_warframe.mp4" data-vid="05" aria-label="Dark Hybrid Trailer"></video>
+          <span class="plate">05</span>
+          <button class="play" type="button" aria-label="Dark Hybrid Trailer 재생">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.4C8.9 3.9 8 4.4 8 5.2z"/></svg>
+          </button>
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="err" role="status">영상을 불러오지 못했어요. 다시 눌러 주세요.</p>
+        </div>
+        <div class="meta">
+          <div class="row1">
+            <span class="tag">Rescore: Warframe</span>
+            <span class="dur">1:36</span>
+          </div>
+          <h3>Dark Hybrid Trailer</h3>
+          <p class="lead">어둡고 압도적인 SF 액션 트레일러를 가정한 하이브리드 트랙.</p>
+          <dl class="notes">
+            <div><dt>감성/무드</dt><dd>초반의 불안감에서 시작해 후반부로 갈수록 압박감과 스케일이 커지도록 설계.</dd></div>
+            <div><dt>구조 의도</dt><dd>반복 리듬, 저역 움직임, 임팩트 사운드로 인트로·빌드업·클라이맥스의 에너지 차이를 분명히 구성.</dd></div>
+            <div><dt>핵심 디테일</dt><dd>퍼커션, 신스, 금관, 현, 콰이어 레이어를 단계적으로 확장하되 피크에서도 역할이 뭉치지 않게 정리.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-vid="06">
+        <div class="player">
+          <video controls playsinline preload="none" poster="thumbs/06_bloomwalker.jpg" src="videos/06_bloomwalker.mp4" data-vid="06" aria-label="Cozy Narrative Fantasy"></video>
+          <span class="plate">06</span>
+          <button class="play" type="button" aria-label="Cozy Narrative Fantasy 재생">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.4C8.9 3.9 8 4.4 8 5.2z"/></svg>
+          </button>
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="err" role="status">영상을 불러오지 못했어요. 다시 눌러 주세요.</p>
+        </div>
+        <div class="meta">
+          <div class="row1">
+            <span class="tag">Rescore: Project Bloomwalker</span>
+            <span class="dur">1:54</span>
+          </div>
+          <h3>Cozy Narrative Fantasy</h3>
+          <p class="lead">귀여움에서 위기, 외로움, 따뜻한 회복으로 이어지는 판타지 어드벤처 서사형 오케스트라.</p>
+          <dl class="notes">
+            <div><dt>감성/무드</dt><dd>목관, 스트링, 하프, 글로켄슈필, 따뜻한 금관, 리듬 퍼커션을 활용해 귀여움과 쓸쓸함, 온기가 교차하는 감성을 표현.</dd></div>
+            <div><dt>구조 의도</dt><dd>구간마다 중심 악기와 밀도를 바꾸며 감정이 한 가지 색으로 머무르지 않고 자연스럽게 이동하도록 구성.</dd></div>
+            <div><dt>핵심 디테일</dt><dd>작은 동기를 유지해 구간이 바뀌어도 곡 전체의 통일감을 유지하고, MIDI 표현을 세밀하게 조정.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-vid="07">
+        <div class="player">
+          <video controls playsinline preload="none" poster="thumbs/07_highway.jpg" src="videos/07_highway.mp4" data-vid="07" aria-label="Highway Chase Rock"></video>
+          <span class="plate">07</span>
+          <button class="play" type="button" aria-label="Highway Chase Rock 재생">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.4C8.9 3.9 8 4.4 8 5.2z"/></svg>
+          </button>
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="err" role="status">영상을 불러오지 못했어요. 다시 눌러 주세요.</p>
+        </div>
+        <div class="meta">
+          <div class="row1">
+            <span class="tag">Racing · Rock</span>
+            <span class="dur">1:47</span>
+          </div>
+          <h3>Highway Chase Rock</h3>
+          <p class="lead">레이싱 게임 트레일러 장면의 속도감, 컷 전환의 타격감, 질주 에너지를 연결한 록 트랙.</p>
+          <dl class="notes">
+            <div><dt>감성/무드</dt><dd>초반에 핵심 리듬을 빠르게 제시하고, 후반으로 갈수록 악기와 리듬 밀도를 늘려 긴장감과 속도감을 높임.</dd></div>
+            <div><dt>구조 의도</dt><dd>곡 전체를 리듬의 추진력 중심으로 구성해 레이싱 플레이의 질주감과 몰입을 유지.</dd></div>
+            <div><dt>핵심 디테일</dt><dd>기타, 드럼, 저역 악기가 한 덩어리로 뭉치지 않도록 역할을 분리하고 전체 믹스 밀도를 조정.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-vid="08">
+        <div class="player">
+          <video controls playsinline preload="none" poster="thumbs/08_pocket.jpg" src="videos/08_pocket.mp4" data-vid="08" aria-label="PoKet Sunshine"></video>
+          <span class="plate">08</span>
+          <button class="play" type="button" aria-label="PoKet Sunshine 재생">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.4C8.9 3.9 8 4.4 8 5.2z"/></svg>
+          </button>
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="err" role="status">영상을 불러오지 못했어요. 다시 눌러 주세요.</p>
+        </div>
+        <div class="meta">
+          <div class="row1">
+            <span class="tag">Rescore: Pokémon</span>
+            <span class="dur">1:10</span>
+          </div>
+          <h3>PoKet Sunshine</h3>
+          <p class="lead">감정적인 회상과 따뜻한 일상을 담은 피아노 중심 코지 트랙.</p>
+          <dl class="notes">
+            <div><dt>감성/무드</dt><dd>큰 편성보다 단순한 구성으로 여백과 인물의 감정이 드러나도록 방향을 설정.</dd></div>
+            <div><dt>구조 의도</dt><dd>과하게 설명적인 멜로디보다 서서히 변하는 선율과 다이내믹으로 감정 흐름이 자연스럽게 이어지도록 구성.</dd></div>
+            <div><dt>핵심 디테일</dt><dd>피아노와 패드 중심으로 초반 여백을 살리고, 중반 이후 음역과 연주 밀도를 넓혀 감정이 깊어지는 느낌을 표현.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="sec-foot">
+      <span class="rl">공통 담당 역할</span>
+      <span class="rv">작곡 · 편곡 · MIDI Programming · 믹스 · 외부의뢰 X</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="end">
+  <div class="end-in">
+    <p class="end-quote">캐릭터를 떠올리면 음악이 생각나고, 음악을 들으면 다시 그 캐릭터가 떠오르는 곡.</p>
+    <p class="end-mark">ARA JO · MUSIC COMPOSER</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var vids = Array.prototype.slice.call(document.querySelectorAll("video"));
+
+  function cardFor(el){ return el && el.closest ? el.closest(".card") : null; }
+
+  cards.forEach(function(card){
+    var v = card.querySelector("video");
+    var btn = card.querySelector(".play");
+    var player = card.querySelector(".player");
+    if (!v) return;
+    v.controls = false; /* native controls come on with the first play */
+
+    function begin(){
+      if (card.classList.contains("is-loading")) return;
+      card.classList.remove("is-error");
+      card.classList.add("is-loading");
+      card.dataset.ready = "1";
+      v.controls = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){
+        card.classList.remove("is-loading");
+        card.classList.remove("is-error");
+      });
+    }
+    if (btn) btn.addEventListener("click", function(ev){ ev.preventDefault(); ev.stopPropagation(); begin(); });
+    if (player) player.addEventListener("click", function(ev){
+      if (ev.target === btn) return;
+      if (card.dataset.ready !== "1" && v.paused) begin();
+    });
+
+    v.addEventListener("playing", function(){ card.classList.remove("is-loading","is-error"); });
+    v.addEventListener("waiting", function(){ card.classList.add("is-loading"); });
+    v.addEventListener("canplay", function(){ card.classList.remove("is-loading"); });
+    v.addEventListener("error", function(){
+      card.classList.remove("is-loading","is-playing");
+      card.classList.add("is-error");
+      delete card.dataset.ready;
+      v.controls = false;
+    });
+  });
+
+  /* single-track playback: starting one pauses any other */
+  document.addEventListener("play", function(ev){
+    var v = ev.target;
+    if (!v || v.tagName !== "VIDEO") return;
+    var card = cardFor(v);
+    vids.forEach(function(o){ if (o !== v && !o.paused) o.pause(); });
+    cards.forEach(function(c){ c.classList.toggle("is-playing", c === card); });
+  }, true);
+  document.addEventListener("pause", function(ev){
+    var v = ev.target;
+    if (v && v.tagName === "VIDEO") { var c = cardFor(v); if (c) c.classList.remove("is-playing"); }
+  }, true);
+  document.addEventListener("ended", function(ev){
+    var v = ev.target;
+    if (v && v.tagName === "VIDEO") { var c = cardFor(v); if (c) c.classList.remove("is-playing"); }
+  }, true);
+
+  /* filter pills: 전체(8) / AI-Assisted(2) / Original(6) — pause hidden video */
+  var FILTER_KEY = "scon_portfolio_filter";
+  var pills = Array.prototype.slice.call(document.querySelectorAll(".pill"));
+  function applyFilter(f){
+    if (f !== "ai" && f !== "orig" && f !== "all") f = "all";
+    document.documentElement.setAttribute("data-filter", f);
+    pills.forEach(function(b){
+      var on = b.dataset.filter === f;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function(g){
+      var hidden = f !== "all" && g.dataset.group !== f;
+      if (hidden) Array.prototype.forEach.call(g.querySelectorAll("video"), function(v){ if (!v.paused) v.pause(); });
+    });
+    try { sessionStorage.setItem(FILTER_KEY, f); } catch(e){}
+  }
+  pills.forEach(function(b){ b.addEventListener("click", function(){ applyFilter(b.dataset.filter); }); });
+  var saved = null;
+  try { saved = sessionStorage.getItem(FILTER_KEY); } catch(e){}
+  if (saved) applyFilter(saved);
+})();
+</script>
+</body>
+</html>
