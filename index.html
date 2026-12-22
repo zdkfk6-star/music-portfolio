@@ -33,7 +33,7 @@
 :root{
   --band:#7E867B; --band-hi:#7E867B; --band-lo:#6B7366;
   --band-ink:#FFFFFF; --band-sub:#F3F6EF;
-  --paper:#F1F3ED; --paper-2:#E8ECE3;
+  --paper:#F1F3ED; --paper-2:#E8ECE3; --orig-bg:#E6EBE2;
   --card:#FBFAF8; --card-line:#DFE4DD; --card-line-2:#CFD6CC;
   --ink:#222422; --body:#2F332E; --muted:#515A50; --quiet:#5D665C;
   --sage:#7E867B; --sage-deep:#465045;
@@ -54,7 +54,7 @@
   :root{
     --band:#2B3029; --band-hi:#2E332C; --band-lo:#232821;
     --band-ink:#F2F5EE; --band-sub:#C7CFC0;
-    --paper:#181B17; --paper-2:#20241D;
+    --paper:#181B17; --paper-2:#20241D; --orig-bg:#1B211A;
     --card:#21261F; --card-line:#343B31; --card-line-2:#3F483B;
     --ink:#EEF1E9; --body:#D3D9CD; --muted:#C2C9BB; --quiet:#A6AE9F;
     --sage:#8F9987; --sage-deep:#C3CDBA;
@@ -149,6 +149,22 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1120px; margin:0 auto; padding:0 22px}
 .group{padding:44px 0 10px}
 .group + .group{padding-top:54px}
+/* ── Section 2 — subtle sage-tinted full-bleed band ─────── */
+#orig{
+  position:relative; z-index:0;
+  margin-top:10px; padding:56px 0 60px;
+}
+#orig::before{
+  content:""; position:absolute; z-index:-1; top:0; bottom:0;
+  left:50%; transform:translateX(-50%); width:100vw;
+  background:var(--orig-bg);
+  border-top:1px solid rgba(126,134,123,.22);
+  border-bottom:1px solid rgba(126,134,123,.22);
+}
+@media (max-width:640px){ #orig{padding:44px 0 48px} }
+@media (prefers-color-scheme: dark){
+  #orig::before{border-top-color:rgba(255,255,255,.07); border-bottom-color:rgba(255,255,255,.07)}
+}
 html[data-filter="ai"] .group[data-group="orig"],
 html[data-filter="orig"] .group[data-group="ai"]{display:none}
 
